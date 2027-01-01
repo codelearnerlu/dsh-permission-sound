@@ -4,7 +4,7 @@
 
 DeepSeek Harness 的 Host 提示音插件：当 Harness 需要你确认权限、回答问题、做选择或审阅计划时播放提示音；面向用户的一轮任务完成时播放任务结束音。
 
-一个纯 Host 插件，不带设置页或浏览器脚本。当前公开版本 **1.6.0**，支持 DSH `>=0.3.0-rc.4 <0.5.0-0`；本机已在 DSH `0.4.0-rc.2` 中加载为 `active`。**尚未提交到 dsh 市场，也未发布到 npm。**
+一个纯 Host 插件，不带设置页或浏览器脚本。当前公开版本 **1.6.1**，支持 DSH `>=0.2.1-rc.2 <0.5.0-0`；本机已在 DSH `0.4.0-rc.2` 中加载为 `active`。**尚未提交到 dsh 市场，也未发布到 npm。**
 
 ## 监听的事件
 
@@ -38,7 +38,7 @@ DeepSeek Harness 的 Host 提示音插件：当 Harness 需要你确认权限、
 
 ## 安装
 
-要求 DSH `>=0.3.0-rc.4 <0.5.0-0`，并已安装 `dsh-whale-widget` 以提供音频资源。
+要求 DSH `>=0.2.1-rc.2 <0.5.0-0`，并已安装 `dsh-whale-widget` 以提供音频资源。
 
 ```sh
 dsh plugin --profile desktop add github:codelearnerlu/dsh-permission-sound

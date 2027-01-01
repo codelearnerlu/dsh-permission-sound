@@ -11,7 +11,7 @@ test('package has a public identity and valid DSH Host bundle metadata', () => {
   assert.equal(manifest.private, undefined);
   assert.equal(manifest.license, 'MIT');
   assert.equal(manifest.type, 'module');
-  assert.equal(manifest.engines.dsh, '>=0.3.0-rc.4 <0.5.0-0');
+  assert.equal(manifest.engines.dsh, '>=0.2.1-rc.2 <0.5.0-0');
   assert.equal(manifest.repository.url, 'git+https://github.com/codelearnerlu/dsh-permission-sound.git');
   assert.equal(manifest.dsh.bundle.patch, './cordis.patch.yml');
   assert.equal(manifest.dsh.client, undefined, 'this release is Host-only');

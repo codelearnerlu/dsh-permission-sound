@@ -1,6 +1,6 @@
 {
   "name": "dsh-permission-sound",
-  "version": "1.6.0",
+  "version": "1.6.1",
   "description": "Plays a WAV from the installed dsh-whale-widget assets when DeepSeek Harness asks for a permission decision, structured answer, selection, or plan review, and when a user-facing turn finishes. 为 DSH 的权限确认、提问和任务结束提供反馈提示音。",
   "license": "MIT",
   "author": "codelearnerlu",
@@ -40,7 +40,7 @@
     "icon.svg"
   ],
   "engines": {
-    "dsh": ">=0.3.0-rc.4 <0.5.0-0"
+    "dsh": ">=0.2.1-rc.2 <0.5.0-0"
   },
   "scripts": {
     "test": "node --test --test-isolation=none test/*.test.mjs",
