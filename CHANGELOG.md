@@ -1,5 +1,14 @@
 # Changelog
 
+## 1.7.0
+
+反馈提示音改为完全自带音频资源，不再依赖 `dsh-whale-widget`。
+
+- 复制 `dsh-whale-widget` 0.5.0 的同名 `assets/cost-default.wav` 到本插件 `assets/cost-default.wav`（248,876 字节，SHA-256 `6A012BAA5A035A07DE4CBB67C5C41AA34FDD8086BD15543610643680282E5EBB`，与源文件逐字节一致）。
+- `index.js` 改为根据模块自身位置解析 `assets/cost-default.wav`，移除对 `.dshw-usage.json` 的读取和 `dsh-whale-widget/assets` 的路径查找；不再依赖 `DSH_HOME` / `DSH_PROFILE` 中安装的其它插件。
+- `package.json` 的 `files` 加入 `assets/*.wav`，`.gitattributes` 将 `*.wav` 标记为二进制，确保发布包与 Git 检出保留完整音频。
+- 新增内置 WAV 解析、格式与运行时解耦测试；如果同时启用鲸鱼挂件的任务结束音仍可能重复播放，需要在其设置中关闭。
+
 ## 1.6.1
 
 放宽旧版 DSH 的兼容声明，运行逻辑不变。

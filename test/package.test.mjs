@@ -15,7 +15,7 @@ test('package has a public identity and valid DSH Host bundle metadata', () => {
   assert.equal(manifest.repository.url, 'git+https://github.com/codelearnerlu/dsh-permission-sound.git');
   assert.equal(manifest.dsh.bundle.patch, './cordis.patch.yml');
   assert.equal(manifest.dsh.client, undefined, 'this release is Host-only');
-  assert.deepEqual([...manifest.files].sort(), ['CHANGELOG.md', 'LICENSE', 'README.md', 'cordis.patch.yml', 'icon.svg', 'index.js', 'locale/*.json'].sort());
+  assert.deepEqual([...manifest.files].sort(), ['CHANGELOG.md', 'LICENSE', 'README.md', 'assets/*.wav', 'cordis.patch.yml', 'icon.svg', 'index.js', 'locale/*.json'].sort());
 });
 
 test('bundle patch and localized display metadata are present', async () => {
@@ -30,4 +30,16 @@ test('bundle patch and localized display metadata are present', async () => {
   }
   const zh = JSON.parse(await readFile(new URL('locale/zh.json', root), 'utf8'));
   assert.equal(zh.meta.title, '反馈提示音');
+});
+
+test('the plugin ships its own WAV and its runtime has no whale-widget dependency', async () => {
+  const source = await readFile(new URL('index.js', root), 'utf8');
+  assert.doesNotMatch(source, /dsh-whale-widget/);
+  assert.doesNotMatch(source, /\.dshw-usage\.json/);
+  assert.match(source, /assets\/cost-default\.wav/);
+
+  const wav = await readFile(new URL('assets/cost-default.wav', root));
+  assert.equal(wav.subarray(0, 4).toString('ascii'), 'RIFF');
+  assert.equal(wav.subarray(8, 12).toString('ascii'), 'WAVE');
+  assert.ok(wav.length > 44, 'the bundled WAV contains audio data');
 });

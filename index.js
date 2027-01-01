@@ -1,8 +1,9 @@
 import { spawn } from 'node:child_process';
-import { appendFileSync, existsSync, readFileSync } from 'node:fs';
+import { appendFileSync, existsSync } from 'node:fs';
 import { createRequire } from 'node:module';
 import { homedir } from 'node:os';
 import { join } from 'node:path';
+import { fileURLToPath } from 'node:url';
 
 const MIN_GAP_MS = 600;
 let lastPlayedAt = 0;
@@ -17,68 +18,21 @@ function log(message) {
   }
 }
 
-const TASK_END_FILES = {
-  'frag:cost_a': 'cost-default.wav',
-  'frag:end_a': 'task-end-a.wav',
-  'frag:exp_orb': 'minecraft-exp-orb.wav',
-  'frag:ask_a': 'ask-default.wav',
-  'frag:approve_a': 'approve-default.wav',
-};
-
 function profileDirectory() {
   return process.env.DSH_PROFILE_DIR || process.cwd();
 }
 
-function selectedTaskEndFile() {
-  const home = process.env.DSH_HOME || join(homedir(), '.dsh');
-  const profile = process.env.DSH_PROFILE || 'desktop';
-  const candidates = [
-    join(home, '.dshw-usage.json'),
-    join(home, 'profiles', 'web', '.dshw-usage.json'),
-    join(home, 'profiles', profile, '.dshw-usage.json'),
-  ];
-  for (const file of candidates) {
-    if (!existsSync(file)) continue;
-    try {
-      const value = JSON.parse(readFileSync(file, 'utf8'));
-      const selected = value && value.settings && value.settings.taskEnd
-        ? value.settings.taskEnd.sel
-        : undefined;
-      if (typeof selected === 'string' && TASK_END_FILES[selected] !== undefined) {
-        return TASK_END_FILES[selected];
-      }
-    } catch (error) {
-      // A partially written ledger must not block the notification.
-    }
+/**
+ * The task-end sound ships inside this plugin. Resolve it relative to this
+ * module so playback does not depend on another plugin's files or settings.
+ */
+export function resolveTaskEndSound() {
+  try {
+    const file = fileURLToPath(new URL('./assets/cost-default.wav', import.meta.url));
+    return existsSync(file) ? file : undefined;
+  } catch (error) {
+    return undefined;
   }
-  return undefined;
-}
-
-function resolveTaskEndSound() {
-  const profile = profileDirectory();
-  const assets = join(profile, 'node_modules', 'dsh-whale-widget', 'assets');
-  const preferred = selectedTaskEndFile();
-  const names = preferred === undefined
-    ? ['cost-default.wav', 'task-end-a.wav']
-    : [preferred, 'cost-default.wav', 'task-end-a.wav'];
-  for (const name of names) {
-    const file = join(assets, name);
-    if (existsSync(file)) return file;
-  }
-
-  const homeProfile = join(
-    process.env.DSH_HOME || join(homedir(), '.dsh'),
-    'profiles',
-    process.env.DSH_PROFILE || 'desktop',
-    'node_modules',
-    'dsh-whale-widget',
-    'assets',
-  );
-  for (const name of names) {
-    const file = join(homeProfile, name);
-    if (existsSync(file)) return file;
-  }
-  return undefined;
 }
 
 function launch(command, args, options = {}) {
@@ -224,8 +178,8 @@ function installListeners(ctx, seen) {
 }
 
 /**
- * Play the same WAV the whale widget uses for task completion whenever the
- * model asks for a permission decision or structured user input (including
+ * Play the bundled feedback WAV whenever the model asks for a permission
+ * decision or structured user input (including
  * plan review). Both listeners delegate with next(), so they never claim or
  * change the request.
  */
