@@ -1,0 +1,54 @@
+{
+  "name": "dsh-permission-sound",
+  "version": "1.6.0",
+  "description": "Plays a WAV from the installed dsh-whale-widget assets when DeepSeek Harness asks for a permission decision, structured answer, selection, or plan review, and when a user-facing turn finishes. 为 DSH 的权限确认、提问和任务结束提供反馈提示音。",
+  "license": "MIT",
+  "author": "codelearnerlu",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/codelearnerlu/dsh-permission-sound.git"
+  },
+  "homepage": "https://github.com/codelearnerlu/dsh-permission-sound#readme",
+  "bugs": {
+    "url": "https://github.com/codelearnerlu/dsh-permission-sound/issues"
+  },
+  "keywords": [
+    "dsh-plugin",
+    "dsh",
+    "deepseek-harness",
+    "sound",
+    "audio",
+    "notification",
+    "permission",
+    "accessibility",
+    "windows"
+  ],
+  "type": "module",
+  "icon": "./icon.svg",
+  "exports": {
+    ".": "./index.js",
+    "./locale/*.json": "./locale/*.json",
+    "./icon": "./icon.svg"
+  },
+  "files": [
+    "README.md",
+    "CHANGELOG.md",
+    "LICENSE",
+    "index.js",
+    "cordis.patch.yml",
+    "locale/*.json",
+    "icon.svg"
+  ],
+  "engines": {
+    "dsh": ">=0.3.0-rc.4 <0.5.0-0"
+  },
+  "scripts": {
+    "test": "node --test --test-isolation=none test/*.test.mjs",
+    "check": "node --check index.js && npm test"
+  },
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    }
+  }
+}

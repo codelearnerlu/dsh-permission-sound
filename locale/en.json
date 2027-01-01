@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "Feedback Chime",
+    "description": "Plays the same audio as the task-end notification when Harness needs a permission decision, a question answer, a selection, or plan review."
+  }
+}
